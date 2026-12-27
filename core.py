@@ -1,4 +1,4 @@
-"""Ressources partagées : modèle d'embedding et client Qdrant (chargés une seule fois)."""
+"""Shared resources: embedding model and Qdrant client (loaded once)."""
 from functools import lru_cache
 
 from qdrant_client import QdrantClient
@@ -18,8 +18,9 @@ def get_client():
         return QdrantClient(url=config.QDRANT_URL)
     return QdrantClient(path=config.QDRANT_PATH)
 
+
 def embed_passages(texts):
-    # Le modèle e5 attend le préfixe "passage: " pour les documents
+    # E5 models expect the "passage: " prefix for indexed documents
     return get_embedder().encode(
         [f"passage: {t}" for t in texts],
         normalize_embeddings=True,
@@ -28,5 +29,5 @@ def embed_passages(texts):
 
 
 def embed_query(text):
-    # ... et "query: " pour les questions
+    # E5 models expect the "query: " prefix for search queries
     return get_embedder().encode(f"query: {text}", normalize_embeddings=True).tolist()

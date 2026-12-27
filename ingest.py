@@ -1,15 +1,21 @@
-"""Indexation d'un PDF dans Qdrant.
+"""Index a PDF into Qdrant.
 
-Usage : python ingest.py data/Ai.pdf
+Usage: python ingest.py [path/to/document.pdf] [--chunk-size 150] [--chunk-overlap 40]
 """
-import sys
-import uuid
+import argparse
 import re
+import uuid
 from pathlib import Path
 
 from pypdf import PdfReader
 from qdrant_client.models import (
-    Distance, FieldCondition, Filter, FilterSelector, MatchValue, PointStruct, VectorParams,
+    Distance,
+    FieldCondition,
+    Filter,
+    FilterSelector,
+    MatchValue,
+    PointStruct,
+    VectorParams,
 )
 
 import config
@@ -17,7 +23,7 @@ from core import embed_passages, get_client
 
 
 def chunk_pages(pages, size, overlap):
-    """Découpe en passages qui peuvent traverser les pages (page = celle du premier mot)."""
+    """Split extracted pages into word chunks that can span page boundaries."""
     words, word_pages = [], []
     for page_no, text in pages:
         for w in text.split():
@@ -28,24 +34,28 @@ def chunk_pages(pages, size, overlap):
     chunks = []
     for i in range(0, len(words), step):
         piece = words[i:i + size]
-        if len(piece) < 30 and chunks:  
+        if len(piece) < 30 and chunks:
             break
         chunks.append({
             "text": " ".join(piece),
-              "page": word_pages[i],
-              "page_end": word_pages[i + len(piece) - 1],
-                })
+            "page": word_pages[i],
+            "page_end": word_pages[i + len(piece) - 1],
+        })
     return chunks
 
+
 def extract_pages(pdf_source):
+    """Extract text per page while skipping dotted Table of Contents pages."""
     reader = PdfReader(pdf_source)
     pages = []
     for n, page in enumerate(reader.pages, start=1):
         raw = (page.extract_text() or "").strip()
-        if len(re.findall(r"(?:\.\s*){5,}", raw)) >= 5:   # page de table des matières
+        if len(re.findall(r"(?:\.\s*){5,}", raw)) >= 5:
             continue
-        pages.append((n, raw))
+        if raw:
+            pages.append((n, raw))
     return pages
+
 
 def ensure_collection(client, size):
     if not client.collection_exists(config.COLLECTION_NAME):
@@ -61,25 +71,30 @@ def reset_collection():
         client.delete_collection(config.COLLECTION_NAME)
 
 
-def ingest_pdf(pdf_source, source_name):
-    """Indexe un PDF (chemin ou fichier) et retourne le nombre de passages créés."""
+def ingest_pdf(
+    pdf_source,
+    source_name,
+    chunk_size=config.CHUNK_SIZE,
+    chunk_overlap=config.CHUNK_OVERLAP,
+):
+    """Index a PDF (file path or file-like object) and return the number of chunks."""
     client = get_client()
 
     pages = extract_pages(pdf_source)
     chunks = [
         {**c, "source": source_name}
-        for c in chunk_pages(pages, config.CHUNK_SIZE, config.CHUNK_OVERLAP)
+        for c in chunk_pages(pages, chunk_size, chunk_overlap)
     ]
 
     if not chunks:
         raise ValueError(
-            "Aucun texte extrait. Le PDF est peut-être scanné (images) : il faudrait un OCR."
+            "No text extracted. The PDF may be scanned images (OCR would be required)."
         )
 
     vectors = embed_passages([c["text"] for c in chunks])
     ensure_collection(client, vectors.shape[1])
 
-    # Évite les doublons si on ré-indexe le même fichier
+    # Avoid duplicates when re-indexing the same file
     client.delete(
         collection_name=config.COLLECTION_NAME,
         points_selector=FilterSelector(
@@ -96,6 +111,16 @@ def ingest_pdf(pdf_source, source_name):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else config.DEFAULT_PDF
-    n = ingest_pdf(path, Path(path).name)
-    print(f"✅ {n} passages indexés depuis {Path(path).name}")
+    parser = argparse.ArgumentParser(description="Index a PDF into local Qdrant.")
+    parser.add_argument("pdf_path", nargs="?", default=config.DEFAULT_PDF, help="Path to PDF file")
+    parser.add_argument("--chunk-size", type=int, default=config.CHUNK_SIZE)
+    parser.add_argument("--chunk-overlap", type=int, default=config.CHUNK_OVERLAP)
+    args = parser.parse_args()
+
+    n = ingest_pdf(
+        args.pdf_path,
+        Path(args.pdf_path).name,
+        chunk_size=args.chunk_size,
+        chunk_overlap=args.chunk_overlap,
+    )
+    print(f"Indexed {n} passages from {Path(args.pdf_path).name}")

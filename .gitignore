@@ -2,8 +2,10 @@ __pycache__/
 *.pyc
 venv/
 .venv/
-data/
-qdrant_data/
+data/*
+!data/aicte_aids_curriculum.pdf
+qdrant_data/*
+!data/aicte_aids_curriculum.pdf
 qdrant_storage/
 .env
 .DS_Store

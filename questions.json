@@ -1,18 +1,227 @@
 [
-  {"question": "Qui a inventé le machine learning ?", "source": "Ai.pdf", "expected_pages": [[4, 6]]},
-  {"question": "Qu'est-ce que le transformer ?", "source": "Ai.pdf", "expected_pages": [[82, 84]]},
-  {"question": "Qu'est-ce que l'apprentissage supervisé ?", "source": "Ai.pdf", "expected_pages": [[4, 19]]},
-  {"question": "Qu'est-ce que l'apprentissage non supervisé ?", "source": "Ai.pdf", "expected_pages": [[4, 19], [43, 57]]},
-  {"question": "Comment fonctionne la régression linéaire ?", "source": "Ai.pdf", "expected_pages": [[17, 35]]},
-  {"question": "Qu'est-ce que la classification en machine learning ?", "source": "Ai.pdf", "expected_pages": [[32, 46]]},
-  {"question": "À quoi sert le clustering ?", "source": "Ai.pdf", "expected_pages": [[43, 57]]},
-  {"question": "Qu'est-ce qu'un centroïde dans l'algorithme K-means ?", "source": "Ai.pdf", "expected_pages": [[43, 57]]},
-  {"question": "Comment fonctionne la détection d'anomalies ?", "source": "Ai.pdf", "expected_pages": [[54, 67]]},
-  {"question": "Qu'est-ce que l'apprentissage par renforcement ?", "source": "Ai.pdf", "expected_pages": [[4, 19], [63, 79]]},
-  {"question": "Que dit l'équation de Bellman ?", "source": "Ai.pdf", "expected_pages": [[63, 79]]},
-  {"question": "À quoi sert la table Q ?", "source": "Ai.pdf", "expected_pages": [[63, 79]]},
-  {"question": "Qu'est-ce que la rétropropagation (back-propagation) ?", "source": "Ai.pdf", "expected_pages": [[74, 88]]},
-  {"question": "Qu'est-ce que l'IA générative ?", "source": "Ai.pdf", "expected_pages": [[74, 88]]},
-  {"question": "Qu'est-ce que le deep learning ?", "source": "Ai.pdf", "expected_pages": [[74, 88]]}
+  {
+    "id": 1,
+    "category": "easy",
+    "question": "How many total credits are proposed for the four-year B.Tech in Computer Science and Engineering (AI & DS)?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[5, 5], [15, 15]],
+    "expected_answer": "163 credits",
+    "expected_keywords": ["163"]
+  },
+  {
+    "id": 2,
+    "category": "easy",
+    "question": "Who was the Chairman of AICTE who wrote the message in the model curriculum?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[5, 5], [7, 7]],
+    "expected_answer": "Prof. Anil D. Sahasrabudhe",
+    "expected_keywords": ["Sahasrabudhe"]
+  },
+  {
+    "id": 3,
+    "category": "easy",
+    "question": "Who are the two members listed in the Committee for Model Curriculum?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[9, 9]],
+    "expected_answer": "Prof. Rajat Moona (Director, IIT Bhilai) and Prof. Uday B. Desai (Director, IIT Hyderabad)",
+    "expected_keywords": ["Rajat Moona", "Uday B. Desai"]
+  },
+  {
+    "id": 4,
+    "category": "easy",
+    "question": "How long is the mandatory Student Induction Program at the start of the first year?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[5, 5], [20, 20], [25, 25]],
+    "expected_answer": "Three weeks (3 weeks)",
+    "expected_keywords": ["three-week", "Three-week", "3 WEEKS", "three weeks"]
+  },
+  {
+    "id": 5,
+    "category": "easy",
+    "question": "What is the course code and credit value for Machine Learning in Semester IV?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[18, 18], [26, 26], [95, 95]],
+    "expected_answer": "Course Code PC208, 3 credits",
+    "expected_keywords": ["PC208", "3"]
+  },
+  {
+    "id": 6,
+    "category": "easy",
+    "question": "How many total credits are in Semester I?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[25, 25]],
+    "expected_answer": "18.5 credits",
+    "expected_keywords": ["18.5"]
+  },
+  {
+    "id": 7,
+    "category": "easy",
+    "question": "What is the minimum percentage of marks a student must obtain individually in internal assessment and end semester exams to pass?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[21, 21]],
+    "expected_answer": "40% marks individually in both internal assessment and end semester exams",
+    "expected_keywords": ["40%"]
+  },
+  {
+    "id": 8,
+    "category": "easy",
+    "question": "In which semester is the course 'Data and Internet Security' (PC302) offered?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[18, 18], [27, 27], [113, 113]],
+    "expected_answer": "Semester VI (6th semester)",
+    "expected_keywords": ["VI", "6"]
+  },
+  {
+    "id": 9,
+    "category": "easy",
+    "question": "How many credits are assigned to Audit Courses like Environmental Science and Indian Constitution?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[15, 15], [20, 20]],
+    "expected_answer": "0 credits (non-credit mandatory courses)",
+    "expected_keywords": ["0"]
+  },
+  {
+    "id": 10,
+    "category": "easy",
+    "question": "What are the three audit courses listed in the curriculum?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[20, 20]],
+    "expected_answer": "Sports and Yoga (AU101), Environmental Science (AU202), and Indian Constitution (AU301)",
+    "expected_keywords": ["Sports and Yoga", "Environmental Science", "Indian Constitution"]
+  },
+  {
+    "id": 11,
+    "category": "hard",
+    "question": "How does the weightage of Internal Assessment vs End Semester Exam differ between Theory Courses and Practical Courses?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[20, 21]],
+    "expected_answer": "For Theory Courses, Internal Assessment is 40% and End Semester Exam is 60%. For Practical Courses, Internal Assessment is 60% and End Semester Exam is 40%.",
+    "expected_keywords": ["40%", "60%"]
+  },
+  {
+    "id": 12,
+    "category": "hard",
+    "question": "How is the 163-credit total broken down across Humanities, Basic Sciences, Engineering Sciences, Program Core, Professional Electives, Open Electives, and Project/Internship?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[15, 15]],
+    "expected_answer": "Humanities & Social Science: 15, Basic Science: 23, Engineering Science: 22, Program Core: 54, Professional Elective: 18, Open Elective: 15, Project/Seminar/Internship: 16.",
+    "expected_keywords": ["15", "23", "22", "54", "18", "16"]
+  },
+  {
+    "id": 13,
+    "category": "hard",
+    "question": "What are the specific topic requirements for Professional Elective III and Professional Elective IV in Semester VII?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[27, 27], [121, 121]],
+    "expected_answer": "Professional Elective III must be at least one out of Computer Vision and Image Processing / NLP / Speech Processing. Professional Elective IV must be at least one out of Genetic Algorithms / Hidden Markov Models / Artificial Neural Networks / Support Vector Machines.",
+    "expected_keywords": ["Computer Vision", "Speech Processing", "Genetic Algorithms"]
+  },
+  {
+    "id": 14,
+    "category": "hard",
+    "question": "What is the three-digit course level coding scheme used in the AICTE curriculum?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[16, 16]],
+    "expected_answer": "Odd numbers are for odd semester courses and even numbers are for even semester courses. The digit at the hundreds place signifies the year (1xx for first year, 2xx for second year, 3xx for third year).",
+    "expected_keywords": ["odd", "even", "hundred"]
+  },
+  {
+    "id": 15,
+    "category": "hard",
+    "question": "What are the credit values and semesters for Summer Internship I and Summer Internship II?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[19, 19], [26, 27], [110, 110], [122, 122]],
+    "expected_answer": "Summer Internship I (EEC301) is 1.5 credits in Semester V (3 to 4 weeks between Sem IV and V). Summer Internship II (EEC403) is 3 credits in Semester VII (3 to 4 weeks between Sem VI and VII).",
+    "expected_keywords": ["1.5", "3", "EEC301", "EEC403"]
+  },
+  {
+    "id": 16,
+    "category": "hard",
+    "question": "Which programming languages and statistical topics are covered in PC204 Statistical Analysis and Computing?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[93, 93]],
+    "expected_answer": "It uses R, Python, and MATLAB, covering probability and statistics, linear and polynomial regression, hypothesis testing, resampling techniques, and bootstrapping.",
+    "expected_keywords": ["Python", "MATLAB", "Hypothesis Testing", "Bootstrapping"]
+  },
+  {
+    "id": 17,
+    "category": "hard",
+    "question": "What big data platforms are taught in PC210 Architecture for Management of Large Datasets as alternatives or complements to Hadoop?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[96, 97]],
+    "expected_answer": "Apache Hadoop, Spark, Storm, Giraph, and Hive.",
+    "expected_keywords": ["Spark", "Storm", "Giraph", "Hive"]
+  },
+  {
+    "id": 18,
+    "category": "hard",
+    "question": "What IoT communication protocols and hardware kits are specified in PC303 Introduction to IoT and Embedded Computing?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[104, 105]],
+    "expected_answer": "Protocols include MQTT, CoAP, 6LoWPAN, HTTP, AMQP; hardware kits in labs include Raspberry Pi and Arduino.",
+    "expected_keywords": ["MQTT", "CoAP", "Raspberry Pi", "Arduino"]
+  },
+  {
+    "id": 19,
+    "category": "hard",
+    "question": "What grade is assigned for marks between 81 and 90, and what does the FR grade mean?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[21, 21]],
+    "expected_answer": "81-90 is assigned grade AB/A. FR means Fail due to shortage of attendance requiring to repeat the course.",
+    "expected_keywords": ["AB/A", "attendance"]
+  },
+  {
+    "id": 20,
+    "category": "hard",
+    "question": "What are the three mandatory industry/orientation activities specified in Section E of the General Course Structure?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [[20, 20]],
+    "expected_answer": "One industrial visit every semester, a one-week workshop during winter break after fifth semester, and at least one expert lecture per semester from domain-specific industry.",
+    "expected_keywords": ["industrial visit", "workshop", "expert lecture"]
+  },
+  {
+    "id": 21,
+    "category": "not_in_doc",
+    "question": "What is the annual tuition fee for the B.Tech in AI and Data Science program?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [],
+    "expected_answer": "NOT_IN_DOCUMENT",
+    "expected_keywords": []
+  },
+  {
+    "id": 22,
+    "category": "not_in_doc",
+    "question": "What is the minimum JEE Main percentile cutoff required for admission into this program?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [],
+    "expected_answer": "NOT_IN_DOCUMENT",
+    "expected_keywords": []
+  },
+  {
+    "id": 23,
+    "category": "not_in_doc",
+    "question": "How many hostel rooms are reserved for first-year AI and Data Science students?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [],
+    "expected_answer": "NOT_IN_DOCUMENT",
+    "expected_keywords": []
+  },
+  {
+    "id": 24,
+    "category": "not_in_doc",
+    "question": "What is the exact campus placement salary package average for 2025 graduates?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [],
+    "expected_answer": "NOT_IN_DOCUMENT",
+    "expected_keywords": []
+  },
+  {
+    "id": 25,
+    "category": "not_in_doc",
+    "question": "Who is the current Prime Minister of India mentioned in the syllabus?",
+    "source": "aicte_aids_curriculum.pdf",
+    "expected_pages": [],
+    "expected_answer": "NOT_IN_DOCUMENT",
+    "expected_keywords": []
+  }
 ]
-
